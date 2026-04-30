@@ -1,0 +1,5 @@
+{
+  "name": "Ingliz Tili: 0 dan Pro",
+  "description": "Comprehensive English learning platform with gamified courses, educational video hosting, real-time messenger, and vocabulary games.",
+  "requestFramePermissions": ["camera", "microphone", "geolocation"]
+}
