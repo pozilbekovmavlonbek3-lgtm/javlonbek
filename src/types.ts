@@ -1,3 +1,15 @@
+export interface Vocabulary {
+  word: string;
+  translation: string;
+}
+
+export interface TestQuestion {
+  id: string;
+  question: string;
+  options: string[];
+  correctAnswer: string;
+}
+
 export type UserLevel = "Junior" | "Senior" | "Master";
 
 export interface User {

@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import { 
-  BookOpen, Tv, MessageSquare, Gamepad2, LayoutDashboard, Globe, Menu, X, Search, MoreVertical, Paperclip, Send, Users, Trophy, TrendingUp
+  BookOpen, Tv, MessageSquare, Gamepad2, LayoutDashboard, Globe, Menu, X, Search, MoreVertical, Paperclip, Send, Users, Trophy, TrendingUp, CheckCircle, BookA 
 } from "lucide-react";
 import { io, Socket } from "socket.io-client";
 import { cn } from "./lib/utils";
@@ -12,6 +12,8 @@ import { EduTubeSection } from "./components/EduTubeSection";
 import { MessengerSection } from "./components/MessengerSection";
 import { GamesSection } from "./components/GamesSection";
 import { AdminSection } from "./components/AdminSection";
+import { TestSection } from "./components/TestSection";
+import { DictionarySection } from "./components/DictionarySection";
 
 const SidebarItem = ({ icon: Icon, label, active, onClick }: { icon: any, label: string, active: boolean, onClick: () => void }) => (
   <button
@@ -177,6 +179,18 @@ export default function App() {
                   active={activeTab === "admin"} 
                   onClick={() => setActiveTab("admin")} 
                 />
+                <SidebarItem 
+                  icon={CheckCircle} 
+                  label="Testlar" 
+                  active={activeTab === "tests"} 
+                  onClick={() => setActiveTab("tests")} 
+                />
+                <SidebarItem 
+                  icon={BookA} 
+                  label="Lug'at" 
+                  active={activeTab === "dictionary"} 
+                  onClick={() => setActiveTab("dictionary")} 
+                />
               </nav>
             </div>
 
@@ -235,6 +249,8 @@ export default function App() {
               {activeTab === "chat" && <MessengerSection socket={socket} userName="Foydalanuvchi_123" />}
               {activeTab === "games" && <GamesSection socket={socket} />}
               {activeTab === "admin" && <AdminSection />}
+              {activeTab === "tests" && <TestSection />}
+              {activeTab === "dictionary" && <DictionarySection />}
             </motion.div>
           </AnimatePresence>
         </div>

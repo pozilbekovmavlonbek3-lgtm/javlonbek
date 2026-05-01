@@ -5,6 +5,7 @@ import Markdown from "react-markdown";
 import { cn } from "../lib/utils";
 import { Lesson, UserLevel } from "../types";
 import { LESSONS } from "../constants";
+import { AlphabetWidget } from "./AlphabetWidget";
 
 export const CourseSection = ({ userLevel, onComplete, onWatchVideo }: { userLevel: UserLevel, onComplete: (lessonId: string, score: number) => void, onWatchVideo: (url: string) => void }) => {
   const [selectedLesson, setSelectedLesson] = useState<Lesson | null>(null);
@@ -84,6 +85,7 @@ export const CourseSection = ({ userLevel, onComplete, onWatchVideo }: { userLev
           </div>
           <div className="prose prose-indigo max-w-none mb-8">
             <Markdown>{selectedLesson.content}</Markdown>
+            {selectedLesson.id === '1' && <AlphabetWidget />}
           </div>
           
           <div className="border-t pt-8">
